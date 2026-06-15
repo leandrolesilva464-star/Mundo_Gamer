@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mundo Gamer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0d0d1a;
+    --surface: #14142b;
+    --card: #1c1c35;
+    --border: rgba(255,255,255,0.08);
+    --purple: #6c63ff;
+    --teal: #00d4aa;
+    --text: #e8e8f0;
+    --muted: #8888aa;
+    --max: 1200px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Roboto', sans-serif;
+    background: var(--ink);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,13,26,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+  }
+  .nav-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .logo {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 1.2rem;
+    color: #fff;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+  .logo span { color: var(--purple); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-links a.active { color: #fff; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0d0d1a 0%, #1a0a2e 50%, #0a1a2e 100%);
+    padding: 6rem 2rem 5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 60% 40%, rgba(108,99,255,0.15) 0%, transparent 65%),
+                radial-gradient(ellipse at 20% 70%, rgba(0,212,170,0.08) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    line-height: 1.05;
+    color: #fff;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em { font-style: normal; color: var(--purple); }
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 2.5rem;
+  }
+  .btn-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 6px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.15s, opacity 0.15s;
+  }
+  .btn:hover { transform: translateY(-2px); opacity: 0.9; }
+  .btn-primary { background: var(--purple); color: #fff; }
+  .btn-outline { background: transparent; color: var(--teal); border: 1.5px solid var(--teal); }
+
+  /* SECTION SCAFFOLDING */
+  section { padding: 5rem 2rem; }
+  .container { max-width: var(--max); margin: 0 auto; }
+  .section-header { margin-bottom: 3rem; }
+  .section-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.5rem;
+  }
+  .section-header h2 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: #fff;
+    font-weight: 700;
+  }
+
+  /* STATS BAR */
+  .stats {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2rem;
+  }
+  .stats-grid { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 2rem; text-align: center; }
+  .stat-num { font-family: 'Orbitron', monospace; font-size: 2rem; font-weight: 900; color: var(--purple); }
+  .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }
+
+  /* GENRES GRID */
+  .genres-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; }
+  .genre-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .genre-card:hover { border-color: var(--purple); transform: translateY(-4px); }
+  .genre-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+  .genre-card h3 {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #fff;
+    margin-bottom: 0.25rem;
+  }
+  .genre-card p { font-size: 0.8rem; color: var(--muted); }
+
+  /* PLATFORMS */
+  .platforms { background: var(--surface); }
+  .platforms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; }
+  .platform-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem 1.25rem;
+    transition: border-color 0.2s;
+  }
+  .platform-card:hover { border-color: var(--teal); }
+  .platform-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+  .platform-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+  .platform-badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 0.05em;
+  }
+  .badge-purple { background: rgba(108,99,255,0.2); color: var(--purple); }
+  .badge-teal { background: rgba(0,212,170,0.15); color: var(--teal); }
+  .badge-blue { background: rgba(0,120,255,0.15); color: #4da6ff; }
+
+  /* TIPS */
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .tip-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: 0 10px 10px 0;
+    padding: 1.5rem;
+  }
+  .tip-tag {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.5rem;
+  }
+  .tip-card h3 { font-family: 'Rajdhani', sans-serif; font-weight: 700; color: #fff; margin-bottom: 0.5rem; font-size: 1.1rem; }
+  .tip-card p { font-size: 0.875rem; color: var(--muted); }
+
+  /* ABOUT */
+  .about { background: var(--surface); text-align: center; }
+  .about p { max-width: 640px; margin: 0 auto 2rem; color: var(--muted); }
+  .contact-form {
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .contact-form input,
+  .contact-form textarea {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    color: var(--text);
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.95rem;
+    width: 100%;
+    transition: border-color 0.2s;
+  }
+  .contact-form input:focus,
+  .contact-form textarea:focus { outline: none; border-color: var(--purple); }
+  .contact-form textarea { resize: vertical; min-height: 120px; }
+
+  /* FOOTER */
+  footer {
+    background: #09090f;
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+  .footer-logo { font-family: 'Orbitron', monospace; font-weight: 900; font-size: 1.1rem; color: #fff; margin-bottom: 1rem; }
+  .footer-logo span { color: var(--purple); }
+  footer p { font-size: 0.82rem; color: var(--muted); }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    section { padding: 3.5rem 1.25rem; }
+    .hero { padding: 4rem 1.25rem 3.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#inicio" class="logo">MUNDO<span>GAMER</span></a>
+    <ul class="nav-links">
+      <li><a href="#inicio" class="active">Início</a></li>
+      <li><a href="#generos">Géneros</a></li>
+      <li><a href="#plataformas">Plataformas</a></li>
+      <li><a href="#dicas">Dicas</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <p class="hero-eyebrow">O universo dos videojogos</p>
+  <h1>Entra no<br><em>Mundo Gamer</em></h1>
+  <p>Notícias, análises, dicas e tudo sobre os melhores jogos — para gamers de todos os níveis.</p>
+  <div class="btn-group">
+    <a href="#generos" class="btn btn-primary">Explorar Géneros</a>
+    <a href="#dicas" class="btn btn-outline">Ver Dicas</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-grid">
+    <div><div class="stat-num">500+</div><div class="stat-label">Jogos em destaque</div></div>
+    <div><div class="stat-num">10</div><div class="stat-label">Géneros cobertos</div></div>
+    <div><div class="stat-num">5</div><div class="stat-label">Plataformas</div></div>
+    <div><div class="stat-num">100+</div><div class="stat-label">Dicas publicadas</div></div>
+  </div>
+</div>
+
+<!-- GÉNEROS -->
+<section id="generos">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Descobre o teu estilo</p>
+      <h2>Géneros de Jogos</h2>
+    </div>
+    <div class="genres-grid">
+      <div class="genre-card">
+        <div class="genre-icon">⚔️</div>
+        <h3>Ação</h3>
+        <p>Combate intenso e ritmo acelerado</p>
+      </div>
+      <div class="genre-card">
+        <div class="genre-icon">🧙</div>
+        <h3>RPG</h3>
+        <p>Histórias épicas e evolução de personagem</p>
+      </div>
+      <div class="genre-card">
+        <div class="genre-icon">⚽</div>
+        <h3>Desporto</h3>
+        <p>Futebol, basquete e mais</p>
+      </div>
+      <div class="genre-card">
+        <div class="genre-icon">🎯</div>
+        <h3>FPS</h3>
+        <p>Tiro em primeira pessoa competitivo</p>
+      </div>
+      <div class="genre-card">
+        <div class="genre-icon">♟️</div>
+        <h3>Estratégia</h3>
+        <p>Planeamento tático e gestão</p>
+      </div>
+      <div class="genre-card">
+        <div class="genre-icon">👻</div>
+        <h3>Terror</h3>
+        <p>Suspense e atmosfera assustadora</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATAFORMAS -->
+<section id="plataformas" class="platforms">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Onde jogar</p>
+      <h2>Plataformas</h2>
+    </div>
+    <div class="platforms-grid">
+      <div class="platform-card">
+        <div class="platform-name">PC / Steam</div>
+        <p>A plataforma com o maior catálogo de jogos do mundo, mods e comunidade ativa.</p>
+        <span class="platform-badge badge-purple">Mais popular</span>
+      </div>
+      <div class="platform-card">
+        <div class="platform-name">PlayStation 5</div>
+        <p>Consola da Sony com exclusivos premiados como God of War e Spider-Man.</p>
+        <span class="platform-badge badge-blue">Exclusivos AAA</span>
+      </div>
+      <div class="platform-card">
+        <div class="platform-name">Xbox Series X</div>
+        <p>A consola da Microsoft com o Game Pass, acesso a centenas de jogos.</p>
+        <span class="platform-badge badge-teal">Game Pass</span>
+      </div>
+      <div class="platform-card">
+        <div class="platform-name">Nintendo Switch</div>
+        <p>Portátil e doméstica em simultâneo. Lar do Mario, Zelda e Pokémon.</p>
+        <span class="platform-badge badge-purple">Portátil</span>
+      </div>
+      <div class="platform-card">
+        <div class="platform-name">Mobile</div>
+        <p>Jogos para iOS e Android. Sempre à mão no teu telemóvel.</p>
+        <span class="platform-badge badge-teal">Gratuito</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DICAS -->
+<section id="dicas">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Melhora o teu jogo</p>
+      <h2>Dicas &amp; Análises</h2>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-tag">Para iniciantes</div>
+        <h3>Como escolher o teu primeiro jogo</h3>
+        <p>Começa por géneros mais acessíveis como plataformas ou puzzles. Define quanto tempo tens disponível e procura títulos com boa curva de aprendizagem.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-tag">Configuração</div>
+        <h3>Otimiza o teu setup para melhor performance</h3>
+        <p>Ajusta a resolução, fps e rácios de aspeto conforme o teu hardware. Um bom headset e rato responsivo fazem toda a diferença nos jogos competitivos.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-tag">Competitivo</div>
+        <h3>Como subir de rank nos jogos online</h3>
+        <p>Foca-te em dominar um personagem ou arma antes de diversificar. Analisa as tuas replays para identificar erros e joga com consistência.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-tag">E-Sports</div>
+        <h3>O mundo profissional dos videojogos</h3>
+        <p>Os e-sports são uma indústria de milhares de milhões. Descobre como funcionam as ligas, os torneios e como seguir as competições dos teus jogos favoritos.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-tag">Poupança</div>
+        <h3>Como comprar jogos mais baratos</h3>
+        <p>Aproveita as épocas de saldo (Steam Sales, PlayStation Days of Play). Subscrições como o Game Pass oferecem excelente valor por mês.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-tag">Análise</div>
+        <h3>Os melhores lançamentos de 2025–2026</h3>
+        <p>De Black Myth: Wukong a Elden Ring DLC, o catálogo recente tem títulos imperdíveis para todos os perfis de jogadores.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="about">
+  <div class="container">
+    <div class="section-header" style="text-align:center">
+      <p class="section-label">Sobre o projeto</p>
+      <h2>Quem Somos</h2>
+    </div>
+    <p>O Mundo Gamer nasceu da paixão pelos videojogos. O nosso objetivo é criar um espaço informativo, organizado e acessível para todos — desde quem começa até ao gamer mais experiente.</p>
+    <p>Tens dúvidas, sugestões ou queres contribuir com conteúdo? Envia-nos uma mensagem!</p>
+    <form class="contact-form" onsubmit="return false;">
+      <input type="text" placeholder="O teu nome">
+      <input type="email" placeholder="O teu e-mail">
+      <textarea placeholder="A tua mensagem..."></textarea>
+      <button type="submit" class="btn btn-primary" style="align-self:center">Enviar mensagem</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">MUNDO<span>GAMER</span></div>
+  <p>Site criado como projeto escolar — 2026 &nbsp;|&nbsp; Todos os direitos reservados</p>
+</footer>
+
+</body>
+</html>
